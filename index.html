@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sv">
+<head><script>
+    // Provbygget (186.1): på den vanliga adressen läser och skriver det ingenting
+    if (location.hostname === "metalloriza-nikkot.github.io") {
+      window.__PROV_STOPP = true;
+      document.addEventListener('DOMContentLoaded', function () { document.body.innerHTML = '<div style="position:fixed;inset:0;background:#b3261e;color:#fff;font:24px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px">Provversionen hör inte hemma här.<br>Den ska bara finnas på ordstaven-prov.github.io.</div>'; });
+    }
+    document.title = "PROV – ORDSTAVEN";
+    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ORDSTAVEN">
+  <link rel="apple-touch-icon" href="/github.io/icons/ikon-180.png">
+  <link rel="icon" href="/github.io/icons/ikon-192.png">
+  <title>PROV – ORDSTAVEN</title>
+  <script>
+    // Startloggen (beslut 39.6, Teknik 1e). Ett vanligt skript före spelet, så att det fungerar också när spelet aldrig
+    // kommer igång (Safari visade bara en brun ram). Fel före och under starten sparas i ordstaven_v2_startfel (högst 20).
+    // 1.1 (185.4): egna nycklar. 1.0:s ordstaven_startfel och ordstaven_logg läses inte och skrivs aldrig.
+    // Med ?logg i adressen visas en ruta för den vuxne som sparar loggen som fil. Ingen spelartext, inget om spelaren.
+    (function () {
+      if (window.__PROV_STOPP) return; // provbygget på den vanliga adressen läser och skriver ingenting (186.1)
+      var NYCKEL = 'ordstaven_v2_startfel', fel = [];
+      try { fel = JSON.parse(localStorage.getItem(NYCKEL) || '[]') || []; } catch (e) { fel = []; }
+      function notera(text) {
+        fel.push(new Date().toISOString() + '  ' + String(text).slice(0, 700));
+        fel = fel.slice(-20);
+        try { localStorage.setItem(NYCKEL, JSON.stringify(fel)); } catch (e) { /* full lagring */ }
+      }
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && t !== window && (t.src || t.href)) { notera('kunde inte ladda: ' + (t.src || t.href)); return; }
+        notera((e.message || 'okänt fel') + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')' + (e.error && e.error.stack ? '\n' + String(e.error.stack).slice(0, 400) : ''));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) { notera('promise: ' + ((e.reason && e.reason.message) || e.reason)); });
+      if (!/[?&]logg(=|&|$)/.test(location.search)) return;
+
+      function rad(h) { return h[0] + '  [' + h[1] + '] ' + h[2] + (h[3] ? '  ' + h[3] : ''); }
+      function text() {
+        var L = ['ORDSTAVEN – startloggen (?logg)', 'Tid: ' + new Date().toISOString(), 'Webbläsare: ' + navigator.userAgent,
+          'Fönster: ' + window.innerWidth + '×' + window.innerHeight + ', dpr ' + window.devicePixelRatio, ''];
+        var o = window.__ORDSTAVEN, igang = false;
+        try { igang = !!(o && o.spel && o.spel.isRunning); } catch (e) { /* ok */ }
+        L.push('Spelet igång: ' + (igang ? 'ja' : 'nej'), '', '== FEL UNDER STARTEN (nyast sist) ==');
+        L.push(fel.length ? fel.join('\n') : '(inga)');
+        // spelets egen logg: den som går nu om spelet är igång, annars den som sparades senast
+        var egen = null;
+        try { if (o && o.logg) egen = o.logg(); } catch (e) { /* ok */ }
+        if (egen) { L.push('', '== SPELETS LOGG ==', egen); return L.join('\n'); }
+        var g = null;
+        try { g = JSON.parse(localStorage.getItem('ordstaven_v2_logg') || 'null'); } catch (e) { L.push('', 'Den sparade loggen gick inte att läsa: ' + e); }
+        if (g) {
+          L.push('', '== SENAST SPARADE LOGGEN (startade ' + g.start + ', ' + (g.version || '') + ') ==');
+          if (g.ogonblick) L.push('Sista tillstånd:', JSON.stringify(g.ogonblick, null, 2));
+          for (var i = 0; i < (g.buf || []).length; i++) L.push(rad(g.buf[i]));
+          if (g.tangenter && g.tangenter.length) L.push('', 'Tangenter: ' + g.tangenter.join(' | '));
+        } else L.push('', '(ingen sparad logg)');
+        return L.join('\n');
+      }
+      function stampel() {
+        var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+        return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+      }
+      function visa() {
+        if (document.getElementById('startlogg')) return;
+        var r = document.createElement('div');
+        r.id = 'startlogg';
+        r.setAttribute('style', 'position:fixed;left:12px;top:12px;z-index:2147483647;width:min(560px,calc(100vw - 24px));background:#F5ECD7;color:#2a1d16;border:3px solid #2a1d16;border-radius:10px;padding:12px;font:15px/1.35 -apple-system,system-ui,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.3)');
+        r.innerHTML = '<strong>Loggen (för den vuxne)</strong><div style="margin:6px 0 8px">Spara loggen som fil och skicka den till teknikspåret.</div>'
+          + '<button type="button" class="startlogg-spara" style="font:inherit;padding:8px 12px;margin-right:6px">Spara loggen</button>'
+          + '<button type="button" class="startlogg-kopiera" style="font:inherit;padding:8px 12px;margin-right:6px">Kopiera</button>'
+          + '<button type="button" class="startlogg-stang" style="font:inherit;padding:8px 12px">Stäng</button>'
+          + '<div class="startlogg-svar" style="margin-top:6px;min-height:1.3em"></div>'
+          + '<textarea class="startlogg-text" readonly style="width:100%;height:30vh;font:12px/1.3 ui-monospace,Menlo,monospace;box-sizing:border-box"></textarea>';
+        document.body.appendChild(r);
+        var ruta = r.querySelector('.startlogg-text'), svar = r.querySelector('.startlogg-svar');
+        function fyll() { ruta.value = text(); return ruta.value; }
+        fyll();
+        r.querySelector('.startlogg-spara').addEventListener('click', function (e) {
+          e.stopPropagation();
+          var t = fyll(), namn = 'ordstaven-startlogg-' + stampel() + '.txt';
+          try {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' }));
+            a.download = namn; document.body.appendChild(a); a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+            svar.textContent = 'Sparad: ' + namn + ' (i Hämtade filer).';
+          } catch (err) { svar.textContent = 'Gick inte att spara. Markera texten nedan och kopiera den.'; }
+        });
+        r.querySelector('.startlogg-kopiera').addEventListener('click', function (e) {
+          e.stopPropagation();
+          var t = fyll();
+          ruta.focus(); ruta.select();
+          var klar = function () { svar.textContent = 'Kopierad.'; };
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(klar, function () { document.execCommand('copy'); klar(); });
+            else { document.execCommand('copy'); klar(); }
+          } catch (err) { svar.textContent = 'Markera texten nedan och kopiera den.'; }
+        });
+        r.querySelector('.startlogg-stang').addEventListener('click', function (e) { e.stopPropagation(); r.remove(); });
+        // rutan ska inte släppa igenom tryck och tangenter till spelet
+        ['pointerdown', 'pointerup', 'touchstart', 'keydown'].forEach(function (typ) { r.addEventListener(typ, function (e) { e.stopPropagation(); }); });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', visa); else visa();
+    })();
+  </script>
+  <script type="module" crossorigin src="/github.io/assets/main-CNjNdRud.js"></script>
+  <link rel="modulepreload" crossorigin href="/github.io/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/framskrivning-tfIGlBvN.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/bilder-l56xxTBX.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/unge-DF74NltL.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/preload-helper-C5s97O_1.js">
+  <link rel="stylesheet" crossorigin href="/github.io/assets/framskrivning-CnH-elL-.css">
+  <link rel="stylesheet" crossorigin href="/github.io/assets/bilder-DmfC-dYb.css">
+  <link rel="stylesheet" crossorigin href="/github.io/assets/main-vM1qKkLL.css">
+<link rel="manifest" href="/github.io/manifest.webmanifest"></head>
+<body>
+  <div id="ram">
+    <div id="varld"></div>
+    <div id="textlager"></div>
+  </div>
+  <!-- Stående läge på pekskärm: en bild, ingen text att läsa -->
+  <div id="vrid" aria-hidden="true">
+    <!-- En platta med spelet på skärmen vrids från stående till liggande, om och om igen. -->
+    <svg viewBox="0 0 240 240" width="240" height="240">
+      <g transform="translate(120 128)">
+        <g>
+          <rect x="-44" y="-66" width="88" height="132" rx="12" fill="#1a120e" stroke="#F5ECD7" stroke-width="6"/>
+          <rect x="-34" y="-54" width="68" height="108" fill="#8c8a86"/>
+          <rect x="-6" y="-2" width="12" height="18" fill="#c0563a"/>
+          <rect x="-6" y="-2" width="12" height="5" fill="#e08a6c"/>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;90;90;0"
+            keyTimes="0;0.25;0.5;0.85;1" dur="3.2s" repeatCount="indefinite" calcMode="spline"
+            keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
+        </g>
+      </g>
+      <path d="M150 30 A 92 92 0 0 1 214 104" fill="none" stroke="#F2C14E" stroke-width="10" stroke-linecap="round"/>
+      <path d="M196 98 L214 108 L222 88" fill="none" stroke="#F2C14E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</body>
+</html>
