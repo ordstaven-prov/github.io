@@ -8,7 +8,6 @@ var e={berattare:{pitch:1.05,rate:.95},gammal:{pitch:.8,rate:.88},tant:{pitch:1.
       <button type="button" id="hud-bar" class="hud-knapp" hidden aria-label="Bär">${m(`bar`,`hud`)}<span class="tal">0</span></button>
     </div>
     <button type="button" id="hud-paus" class="hud-knapp" hidden aria-label="Paus">${m(`paus`,`hud`)}</button>
-    <button type="button" id="hud-meny" aria-label="INSTÄLLNINGAR (håll inne)">⚙</button>
     <div id="tanke" hidden></div>
     <div id="varldslager">
       <div id="etiketter"></div>
