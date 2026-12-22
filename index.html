@@ -1,31 +1,32 @@
 <!doctype html>
 <html lang="sv">
 <head><script>
-    (function () {
-      // genrepets provbygge av 1.0.0 (198.1): bara på provadressen, och på localhost för testet
-      var h = location.hostname;
-      if (h === "ordstaven-prov.github.io" || h === 'localhost' || h === '127.0.0.1') return;
+    // Provbygget (186.1): på den vanliga adressen läser och skriver det ingenting
+    if (location.hostname === "metalloriza-nikkot.github.io") {
       window.__PROV_STOPP = true;
-      try { Storage.prototype.setItem = Storage.prototype.removeItem = Storage.prototype.clear = function () {}; } catch (e) { /* ok */ }
-      document.write('<style>html,body{margin:0;background:#b3261e}</style><\/head><body><div style="position:fixed;inset:0;background:#b3261e;color:#fff;font:24px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px">Provversionen hör inte hemma här.<br>Den ska bara finnas på ordstaven-prov.github.io.</div><plaintext style="display:none">');
-    })();
+      document.addEventListener('DOMContentLoaded', function () { document.body.innerHTML = '<div style="position:fixed;inset:0;background:#b3261e;color:#fff;font:24px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px">Provversionen hör inte hemma här.<br>Den ska bara finnas på ordstaven-prov.github.io.</div>'; });
+    }
+    document.title = "PROV – ORDSTAVEN";
     </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#2a1d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ORDSTAVEN PROV">
+  <!-- 184.2: sidan ligger under statusraden, och ramen ritas under den (layout.js drar av statusradens höjd) -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ORDSTAVEN">
   <link rel="apple-touch-icon" href="/github.io/icons/ikon-180.png">
   <link rel="icon" href="/github.io/icons/ikon-192.png">
   <title>PROV – ORDSTAVEN</title>
   <script>
     // Startloggen (beslut 39.6, Teknik 1e). Ett vanligt skript före spelet, så att det fungerar också när spelet aldrig
-    // kommer igång (Safari visade bara en brun ram). Fel före och under starten sparas i ordstaven_startfel (högst 20).
+    // kommer igång (Safari visade bara en brun ram). Fel före och under starten sparas i ordstaven_v2_startfel (högst 20).
+    // 1.1 (185.4): egna nycklar. 1.0:s ordstaven_startfel och ordstaven_logg läses inte och skrivs aldrig.
     // Med ?logg i adressen visas en ruta för den vuxne som sparar loggen som fil. Ingen spelartext, inget om spelaren.
     (function () {
-      var NYCKEL = 'ordstaven_startfel', fel = [];
+      if (window.__PROV_STOPP) return; // provbygget på den vanliga adressen läser och skriver ingenting (186.1)
+      var NYCKEL = 'ordstaven_v2_startfel', fel = [];
       try { fel = JSON.parse(localStorage.getItem(NYCKEL) || '[]') || []; } catch (e) { fel = []; }
       function notera(text) {
         fel.push(new Date().toISOString() + '  ' + String(text).slice(0, 700));
@@ -53,7 +54,7 @@
         try { if (o && o.logg) egen = o.logg(); } catch (e) { /* ok */ }
         if (egen) { L.push('', '== SPELETS LOGG ==', egen); return L.join('\n'); }
         var g = null;
-        try { g = JSON.parse(localStorage.getItem('ordstaven_logg') || 'null'); } catch (e) { L.push('', 'Den sparade loggen gick inte att läsa: ' + e); }
+        try { g = JSON.parse(localStorage.getItem('ordstaven_v2_logg') || 'null'); } catch (e) { L.push('', 'Den sparade loggen gick inte att läsa: ' + e); }
         if (g) {
           L.push('', '== SENAST SPARADE LOGGEN (startade ' + g.start + ', ' + (g.version || '') + ') ==');
           if (g.ogonblick) L.push('Sista tillstånd:', JSON.stringify(g.ogonblick, null, 2));
@@ -109,39 +110,40 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', visa); else visa();
     })();
   </script>
-  <script type="module" crossorigin src="/github.io/assets/main-B9LXGd0m.js"></script>
+  <script type="module" crossorigin src="/github.io/assets/main-Df0V40Tz.js"></script>
   <link rel="modulepreload" crossorigin href="/github.io/assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="modulepreload" crossorigin href="/github.io/assets/framskrivning-tfIGlBvN.js">
-  <link rel="modulepreload" crossorigin href="/github.io/assets/bilder-ByHPO8rx.js">
-  <link rel="modulepreload" crossorigin href="/github.io/assets/unge-DF74NltL.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/framskrivning-qpIiUgwB.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/bilder-CTfep8IZ.js">
+  <link rel="modulepreload" crossorigin href="/github.io/assets/unge-7TkLt1GO.js">
   <link rel="modulepreload" crossorigin href="/github.io/assets/preload-helper-C5s97O_1.js">
   <link rel="stylesheet" crossorigin href="/github.io/assets/framskrivning-CnH-elL-.css">
-  <link rel="stylesheet" crossorigin href="/github.io/assets/bilder-DQDgOae1.css">
+  <link rel="stylesheet" crossorigin href="/github.io/assets/bilder-CM64ARnW.css">
   <link rel="stylesheet" crossorigin href="/github.io/assets/main-vM1qKkLL.css">
 <link rel="manifest" href="/github.io/manifest.webmanifest"></head>
 <body>
+  <!-- 184.4.1: läderramen runt remsan under spelytan, och listen under statusraden på iPad (gråbox, Stil målar) -->
+  <div id="remsa-lader" aria-hidden="true"><i class="horn vo"></i><i class="horn ho"></i><i class="horn vu"></i><i class="horn hu"></i></div>
+  <div id="statuslist" aria-hidden="true"></div>
+  <!-- 184.4.7: laddningsbilden, tills spelet är igång. En ram där ungen går och lämnar tre steg i sanden (gråbox) -->
+  <div id="laddning" aria-hidden="true"><div class="laddning-ram med-bild"><img class="ram" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAwCAYAAADuFn/PAAAC0UlEQVR42u1cv2vbQBT+JI5Owhhh0mCCMR1Kp+CpY+gUOplOnUzm0D+g5E8omfonlJIpU8iY0ZPryWPoEIQJwphgihHFhBB1UCQsVbJk6U7Wnd4DDydbMvreu+/9ujttNjp1AcC6vQUADMcWzn/aIOEvX0/aAICj993gmjYbnbqv333Er6vvGI4tTCbPhJRA6fX0kBK00Y8Prm/5VzcOIVSCfDo2AiXoBH754mM9HFtgUdr5PVsSQgLl7X4DAHBxvcCgb0JrGa/c48N9WPO/gQKGl2eElAA5+vwtUICzeoT9Z+VREC9ZOk+E8pbCVQENgykJ0vT+QQ4FyCrmXnvj952DVrUUoBrVLOa2XBSkKtVI7QPipnH0Wtq4jsKKgu5P38XcDsY+RS2daYS6kscNg4WeF32+jI47i+9geQEHAOsuHtA8FLV0nmIVJCvdZXXcbBuHGwVoG3DSLKKufoWV5XBFhnK1cMLmXhvT+wdynLtSwGJuo3PQktYpKhGG8rR+kem9sgrgaf3kE6gWpJ4CslJUWkZcJ3rSeQKbRFHR+6276Uvi5X2i42azGRqrXMJgWTPU9XwgrWSQVpLYNreIy7hVSdwyJ2KbMuKkMS+QGgbLXFtRthiXBGZZBTNVoyZdVDOD4vwdh6GiLVaVrpwua1arihPWq2ztdaAxvcr0UIdyhU70IHFPGDVdYMVzZtZKAT5weSlSxMyuJVdUiSKpHE0KIAWAFue25VUAr+WHu0q64voRvPsPm+5nRZYjAsmr45LG3Ted2N5B3tCuaDU2ziGnrfjL2g9J6qfkUoDI5krRl+Md4SQ9I8+a16jBcesH5LU8ni+33iwqI7TM8x9pGLGqbGooAqDMpQ/t/EvXnUyeQ7skSSB8m6qzesSgb3ozoNfTYd2Ef0AiVgZ90wtD/TML/O3zJCj1qILQWRGAt4ObRLzl/3dYx7oS6LgalHZczT9Sw6RsyoS9BQAAAABJRU5ErkJggg==" alt=""><img class="steg s1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAASUlEQVR42k3LoRXAMAgA0SNTVFRkHCZBMBCCSRgnIiJbUNX3cuqbA6DSu9L7N4BUep+1AXjmi1pIpffg6qxNpbdaiNw7gFoIwAdPvxydC7PEqgAAAABJRU5ErkJggg==" alt=""><img class="steg s2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAASUlEQVR42k3LoRXAMAgA0SNTVFRkHCZBMBCCSRgnIiJbUNX3cuqbA6DSu9L7N4BUep+1AXjmi1pIpffg6qxNpbdaiNw7gFoIwAdPvxydC7PEqgAAAABJRU5ErkJggg==" alt=""><img class="steg s3" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAASUlEQVR42k3LoRXAMAgA0SNTVFRkHCZBMBCCSRgnIiJbUNX3cuqbA6DSu9L7N4BUep+1AXjmi1pIpffg6qxNpbdaiNw7gFoIwAdPvxydC7PEqgAAAABJRU5ErkJggg==" alt=""><img class="unge u1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACkElEQVR42t2Vz0sUYRjHP2sel8HWilhSBEV2l0UvIrpoeQkWsx8IdvIPkA4SYiWdJCgMZJMgPCTRIQpqEfuhLZ4MY/EgIcs6u43uOniQRRYblukQxE4HnbeZ3VkrsIsPvDzvO8873+/zfJ933oFjY5LkMf4r+LPns4YkeYyjJnJJkseYejxDbHEBgKySRlFkCoU911EQVIX7+oktLpBV0mSVNLu7OduGUChsHOb/Sp62ti6jvr5JDEnyGKFQ2AiFwsbeN72ib+muKRtlEjk1OBhs58N8FGVDBUCWFQKBZptf+5Lgxu2ieGdzexWAu3fiJJY1IW8VQENrkSevfDS0FgkG24lMTaJsqMiyAkAg0Cy8E7jVHjwMYa1EMLV01xj9A17CHa8PlfTli6gjuFnBlrrfw6fTWRLLmqvauqmxseafwU3gUuu64AEwqswHiWXNNX1fqghuymUCbm6v2sAvdc4zeD0BQErWsPXAtHg85hq5OSrAZFkR47Cst9QcJ+vqALh4vo/hoUFnAgD9xAqx+DCRmbBjJabG5ty6fvRxSSTQ2+uzN9na7FtjAd6/3a4oV3fPGdt6YHeIe/kJAWpNxJGgf8C7L1GywOjIFSYj7wgEJfEsndLNJpbZ2uxv/fXaItUVm3oADnD5ar2tIp/fzedPe44kem3R9qFVl2bv87uRkwUAvmbWAMhktDIgn99NZ+dZEZ99syNOo3WfjeAgaPj8btIpnUBQE9UApFM6Pr9bzEvjpeCOp0jN9JDMR/l5OkZkohlv0zo/Tq2SzEdFLJmPkv8+jrdpXcTVTI/z/6DsdvVes1185zrG0NSVfX1zS5TGADR1BT23RGFnzvVHAitJYWfOZSU0AUqTsMaOn/0CJ99f4uT8JnIAAAAASUVORK5CYII=" alt=""><img class="unge u2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAChUlEQVR42t2U30sUURTHP2M+ymAb9iApgiLrsOiLiC1avgSL2Q8Ee/IPkAgJsbIehWIDMQlCSIkeoqBE7Ifb4pNhLBtIymLjNLrrICKrhA7LPsZODzW3mXV2K7CHOnC5d+ae+znnfM/Mhf/GZNln/VX4o8fTliz7rMMOJMmyzxq7P0l0LgJAStfQdZVMZk86jAAloa5uonMRUrpGStfY3U27HILBkFVs/i15mpvbrOrqOjFk2WcFgyErGAxZe/vZgnNje/mBcUAirwYHAi28mZ1CXzMAUFUdRal3zcsfE1y+nhNn1jcXAbh1I0ZiwRTylgDUNOV48MxPTVOOQKCF0bER9DUDVdUBUJR6MXvBnXbnbhBnJSJSY3u51d1TSaj1eVFJnz6Z8oTbFWwY33s4MZ4isWBKpU6n2tryP4bb4HxrO+0DsErsF4kFUxq/LReE23LZwPXNRRf87MlZei8lAFhVTVw9sC0Wi0oDVwcFTFV1MYplvWGkOVpVBcCZU1309/V6BwDIHokTjfUzOhnyrMTW2F47n++9nRcJdHb63U12NvvakMLrl5sADA6cZ2T0lcunveO467lnt4/hL2EBdSZS6pVlMmkKuNOUgIy6kmFiPGU3EYBhwgBEIhrL0z/1zx7LeQew7XNy2QVWVzIA+BvKeP9uzxXECXX+aFK+PP6GMlfGgADn27kL1aLi6Rfb4mt0+rgq+LFp+RvK0FazaKtZrtzcZym9w5pmsBUPc6J1CADTiKMEHroSyId79sBIdvC1YggqYCseZmzyA6YRF/tb8bBYV9Z9AmApvYOR7ANm8LzsXLdr5cWC13Bme0Zy+jiryabnxX7RAE6A14FCyfzK99+1bwlvVIYzmYLmAAAAAElFTkSuQmCC" alt=""><img class="unge u3" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACkElEQVR42t2Vz0sUYRjHP2sel8HWilhSBEV2l0UvIrpoeQkWsx8IdvIPkA4SYiWdJCgMZJMgPCTRIQpqEfuhLZ4MY/EgIcs6u43uOniQRRYblukQxE4HnbeZ3VkrsIsPvDzvO8873+/zfJ933oFjY5LkMf4r+LPns4YkeYyjJnJJkseYejxDbHEBgKySRlFkCoU911EQVIX7+oktLpBV0mSVNLu7OduGUChsHOb/Sp62ti6jvr5JDEnyGKFQ2AiFwsbeN72ib+muKRtlEjk1OBhs58N8FGVDBUCWFQKBZptf+5Lgxu2ieGdzexWAu3fiJJY1IW8VQENrkSevfDS0FgkG24lMTaJsqMiyAkAg0Cy8E7jVHjwMYa1EMLV01xj9A17CHa8PlfTli6gjuFnBlrrfw6fTWRLLmqvauqmxseafwU3gUuu64AEwqswHiWXNNX1fqghuymUCbm6v2sAvdc4zeD0BQErWsPXAtHg85hq5OSrAZFkR47Cst9QcJ+vqALh4vo/hoUFnAgD9xAqx+DCRmbBjJabG5ty6fvRxSSTQ2+uzN9na7FtjAd6/3a4oV3fPGdt6YHeIe/kJAWpNxJGgf8C7L1GywOjIFSYj7wgEJfEsndLNJpbZ2uxv/fXaItUVm3oADnD5ar2tIp/fzedPe44kem3R9qFVl2bv87uRkwUAvmbWAMhktDIgn99NZ+dZEZ99syNOo3WfjeAgaPj8btIpnUBQE9UApFM6Pr9bzEvjpeCOp0jN9JDMR/l5OkZkohlv0zo/Tq2SzEdFLJmPkv8+jrdpXcTVTI/z/6DsdvVes1185zrG0NSVfX1zS5TGADR1BT23RGFnzvVHAitJYWfOZSU0AUqTsMaOn/0CJ99f4uT8JnIAAAAASUVORK5CYII=" alt=""><img class="unge u4" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAChElEQVR42t2Vz0sUYRjHP2sdOsiwbelhSREUWZdFLyI2uOUlWEwkBDv5B0iEhFhZR6EwEJMgPCTRIQpCpF/a4skwlg2klkXHdXTWQUQ2Ex2W7RDITgebaaaZEQO7+MDL+2Pe+Xzf5/vMDzg2IQgB/b/Cnz6b1AUhoB+1kE8QAvroo3HiM9MAZOUMsiyRz+/4jkKgJNbeSXxmmqycIStn2NrK2TaIYkw/qD+UPY2NLXplZY3ZBCGgi2JMF8WYvrNb8Ozro35Hc1jkVuBIpIn3UxPIKyoAkiQTDtfa+tSXNNduFc17VtfnAbh7O0F6TjPtLQGoaijy+GWIqoYikUgTI6PDyCsqkiQDEA7Xmr0b3Br3H4hYMzGV6qN+vbMrSKz51YGWvng+4Qo3MlhT92v4ZCxLek7znbRuqq72/zPcAP8dLRcDAHqJsZCe03xj9wRPuGGXAVxdn7fBL5+fovtqGoAlScNWAyMSibiv70a/CZMk2WwHnXpNzXG6ogKASxfa6e3pdhcAKJxIEk/0MjIec83E8NgYW+cPP8yaB2hrC9mLbC32zYEw796se9oVbS23zbu2ehjcHjKh1oO4CnR2BfctWsjT39fB8MhbwhHBXMssFYwiOiI1+cf/wpmiXaA+6tdDdaXmvL+vA4BlJeXIyEvk08cd24tme0x/X9BDdaVklgosKykAFEVzgEJ1pZSXn7JlZWF4F1lVWlnYnmCvLI6iaCiKhrSQN09tzSBYs0iwZpGfZ+dRlVYH3JGBERvJIQAmv29y/c4uX3PfWMmobChD7JUNAKD9SDI6/nl/rCa9/weuX9jgFfNbcq55wAQUcrOeoPzma9+hBbzEDIix5gU9XvELJbJZf8/pekIAAAAASUVORK5CYII=" alt=""></div></div>
+  <script>
+    // laddningsbildens pixel i hela CSS-punkter, som spelets skala (heltal), innan spelets kod har laddats
+    // och plattan som vrids (64 × 64) i hela punkter, ungefär 40 % av skärmens kortaste sida
+    (function skala() {
+      var r = document.documentElement.style;
+      r.setProperty('--lpx', Math.max(1, Math.floor(Math.min(innerWidth / 320, innerHeight / 192))) + 'px');
+      r.setProperty('--vridpx', Math.max(2, Math.floor(Math.min(innerWidth, innerHeight) * 0.4 / 64)) + 'px');
+      addEventListener('resize', skala, { once: true });
+    })();
+  </script>
   <div id="ram">
     <div id="varld"></div>
     <div id="textlager"></div>
   </div>
   <!-- Stående läge på pekskärm: en bild, ingen text att läsa -->
   <div id="vrid" aria-hidden="true">
-    <!-- En platta med spelet på skärmen vrids från stående till liggande, om och om igen. -->
-    <svg viewBox="0 0 240 240" width="240" height="240">
-      <g transform="translate(120 128)">
-        <g>
-          <rect x="-44" y="-66" width="88" height="132" rx="12" fill="#1a120e" stroke="#F5ECD7" stroke-width="6"/>
-          <rect x="-34" y="-54" width="68" height="108" fill="#8c8a86"/>
-          <rect x="-6" y="-2" width="12" height="18" fill="#c0563a"/>
-          <rect x="-6" y="-2" width="12" height="5" fill="#e08a6c"/>
-          <animateTransform attributeName="transform" type="rotate" values="0;0;90;90;0"
-            keyTimes="0;0.25;0.5;0.85;1" dur="3.2s" repeatCount="indefinite" calcMode="spline"
-            keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
-        </g>
-      </g>
-      <path d="M150 30 A 92 92 0 0 1 214 104" fill="none" stroke="#F2C14E" stroke-width="10" stroke-linecap="round"/>
-      <path d="M196 98 L214 108 L222 88" fill="none" stroke="#F2C14E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+    <!-- Stils platta (lev195) vrids från stående till liggande, om och om igen, i fyra bilder. -->
+    <div class="vrid-bilder"><img class="v1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABuklEQVR42u2awUrDQBCGd0ufoJ4NgiVPUGSfIkfPHgQ9iIigB/FYPFQoPRRpbz179CmC+ASSQsndvkI8yIalyZqU7KbZnf8/BULIzjf/THbDMAbRFu/SYuL3p0xei/MXTgrANo3z4L/jj8J9W0A6CWBXKhDTIHgX61IHwwaITgKoA0TCaArCCQBVIJpAcAqADkQTNzgJ4L8vx74Qei4DGAQiDzYUUWEv4b0DytywrxOMA5jMVpntYB/vLrgpCEYBBMEwayPbaZpwU07ouZT5Ou+SfUH2BK+bYJVCEVU2xb6NF5+cDq0FtVknbD4ds8lslel6wSAQXJbCHwSW6UrBWweon0iyJVCnFLwGUMcFfZ8BqFvlUERsm0aFMwRZB8hTpPc9oAyCeoQm0QRVCLv/D0gAkBDKfp6QAaA7F5ACQHYjdNB9wOLhrNHz16+fcAAAuFwCdbT8+cqvr45GcAAAAACxHtB23bcK4PL2rdkCj0coAacdYDuDcAAAAAAAAAAAAAAAAAAFAJt14sZW2MZCVd3cP2sHpVAC7MCTonKAaT4dW8k8Y8xY9q0OStqYGjMZOARBEARBEAQR1y+jeKtty109AwAAAABJRU5ErkJggg==" alt=""><img class="v2" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACpElEQVR42u2aPW4CMRCFbYsTcACEBOIMewi0dBElB6BAFBQRZZSCIqLIAVJGdIlyiD1DBBLiAFyBVEbOrr0/nhn/CL8qAilivvf81t5dxpIeWzykH1Mcnm/y7+zplT8UgOuluA//W3xXvqcCEiSAslQg2CB4iOvSBIMCRJAA2gCRMKAgogDQBAICISoAJhCQNHgBsNt/VJzcrBYc48rRFQL3Mfz728u/z5brrTUIKATue3gdCEgaukLgvoYfjsbsfDqigrCBIHyW2XA0ZsPRuPK5BLXbf9x0fWFSf5BxxhibZHlla+01ATr3y8JMg5qEphT0Qrm0SShlEGoauoKYZDkrDuxWB4GH4L5O0ESUrw4mCD3X13tXiegPMl53wHJWgjbu60DUFWW7paAvRB5a9LGXRVMhBlOCWMtChaAugUmWs+slr5wheCzut03Ecr1lJgi6U6SgLj6q4dv+b7k5Mh2hBXXx+dpNmiCUu0DE6n5X9QcZ1xWhiNn9cheox2qddFcBEVvxNanrCVL4KiedprM5mfukAJpudLQd/ufr06n7KAAgxTedze+u2wwPdR9tJ9jVfcjQpk2QjftgAF3dxxi8aefnPAHS/TbDYw2OEX0wgLbFh+06VvRBALpEHzPupmcJEAnq6FOe/qDuWwGA3OYKpfjACQjBfSyJGNxXh8d03yoBPtzHLr5gHo35Kj4UAOfTkWxdunIfJQGUEKjdZ8ziuUDdDhCzFyiLD7QT3KwWXF4NyiDkjw7pXiDp43ETCGgiXLkP7gD5w0wFZdMP5eGp1cO6CUm1LCjdJ3k4ClkWLqNP9nCUOhFRvS2unh10iVAh+HCffCu8WS14XVG63k0G8aJk011kl+57e1XWtCxcD+/1bXGsF6aTkpKSkpKSkpIs9QcVuelZ5iJrAAAAAABJRU5ErkJggg==" alt=""><img class="v3" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACdklEQVR42u1aO47CMBD1oJyAA6CVdsUZcggEHaLkABSIggJRrigoVhR7AEpEB+IQOQMCCe0B9gpsFZR1HCe2Z5wJ+ElIIBfkPb/5eBwhAl4bwOlhkv3inn6Phyt4KQF+f5IH+XNyzK1TCcJSABlZQbCFAI5xWSQGhRAsBagiSCqGqxCNEKBMCBcRGiVAkRAubmikALrKYSpCq8kCtDvxg2w37ud6iUY7YL3Z5ojMp2Moc4OpE4Az8e+vz39rk9kSXQTgSF4mTikCcN71t/cPIYQQt+vFWoQyASLOxLO/ZRGqoBv3RbIXd50IwM3uMvkUti4oc0LEnbitC9qdGHQHLO8O0GX3MvKULmj53nU51quSLxJK1S+oGqVaHGBrdywXlIXAOTnSCKCr5y7kVSJMZkttl6ibLcTDFQC3OLcVoWoukPMBcLY7RUKUk2HE3e6YZTHZL3JNETSNuIsL0OYBHMjblEXnMsiFuEtCtG6F15vtnRtx3bNWFQGoyfcGI3E67ERvMFKuZ9dOh513F0QYcadDSkpHLl3DEMLUBS3XzIuJ02FnTT67MbqJ0lNNhTFQWYC056Z2AXZZRBHAtLmoowymHzIHcHWB6jlIqsB8OgbTLqsO4qaOde4EfTdCWMStQkD1Bz5DAZu89WlQ7gypXUBBHHUsfrtevA4+MCuT0zyA0gVFxLHLMupABHvgSbXraGNx1SkRe+RN3Yg554DJbGl0+OBCHO1ixMUFvuKc/GbIJiHWuevkt8O6ssiFOPrdYBUXqK606j5tRpTdm+oVFy7ESW6Hi4anXOzu5XpcJQK3XSd/P8D0JceAgICAgICAgICAAO/4A06Z/m1GXWQZAAAAAElFTkSuQmCC" alt=""><img class="v4" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABUUlEQVR42u3Zv0tCURTA8aO8MVxyTYL8E6Q/QBydXVocAgskRMjpjU4K4iDp6BJCBC0ODdEf0H8QWIRzkzQGz6EMBQ3u+3Wv734/i48L775zzvWeB++KAAAAAAAAwC4pvzd2+mPPtGRajWoqlgLkcnnPxNWcz2fK+aSTsPJBYnOCPvT4JK898Y+3me97AxdgdH2qNfmL7svf9aDXlk5/7Kn0grRYjgJQAAoQrsXXt5ZxbW+BVVCZg5+pVr+q44tsZXPSrIh83v07jzEF2BWU6vjktbV1vHZYSH4PyPyu9rrbyye7m+DZsMRbgAJEzDEpmIf7yvYmWHu3owCPESbKFqAAEW2B86sbvQkcFczoAdPnaayJl4tls5pgWAHRA/atBwTdg/wDJLwvwvWmq3w44uj8JC1JOBob9Nrak6g3XRGJ8WjMtJMiP4kDAAAAAABYawnX/10IpDvaEQAAAABJRU5ErkJggg==" alt=""></div>
   </div>
-<div class="prov-remsa" aria-hidden="true" style="position:fixed;top:34px;left:-54px;z-index:20000;width:250px;padding:4px 0;transform:rotate(-35deg);background:#b3261e;color:#fff;font:700 11px/1.2 Lexend,sans-serif;letter-spacing:.06em;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.5);pointer-events:none">PROV 1.0.0 · GENREP</div></body>
+</body>
 </html>
