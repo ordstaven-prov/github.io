@@ -1,25 +1,23 @@
 <!doctype html>
 <html lang="sv">
 <head><script>
-    (function () {
-      // genrepets provbygge av 1.0.0 (198.1): bara på provadressen, och på localhost för testet
-      var h = location.hostname;
-      if (h === "ordstaven-prov.github.io" || h === 'localhost' || h === '127.0.0.1') return;
+    // Provbygget (186.1): på den vanliga adressen läser och skriver det ingenting
+    if (location.hostname === "metalloriza-nikkot.github.io") {
       window.__PROV_STOPP = true;
-      try { Storage.prototype.setItem = Storage.prototype.removeItem = Storage.prototype.clear = function () {}; } catch (e) { /* ok */ }
-      document.write('<style>html,body{margin:0;background:#b3261e}</style><\/head><body><div style="position:fixed;inset:0;background:#b3261e;color:#fff;font:24px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px">Provversionen hör inte hemma här.<br>Den ska bara finnas på ordstaven-prov.github.io.</div><plaintext style="display:none">');
-    })();
+      document.addEventListener('DOMContentLoaded', function () { document.body.innerHTML = '<div style="position:fixed;inset:0;background:#b3261e;color:#fff;font:24px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px">Provversionen hör inte hemma här.<br>Den ska bara finnas på ordstaven-prov.github.io.</div>'; });
+    }
+    document.title = "PROV – ORDSTAVEN";
     </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/github.io/icons/ikon-192.png">
   <title>ORDSTAVEN – textens former</title>
-  <script type="module" crossorigin src="/github.io/assets/textprov-B8uyLoOf.js"></script>
+  <script type="module" crossorigin src="/github.io/assets/textprov-D6hpD3Xo.js"></script>
   <link rel="modulepreload" crossorigin href="/github.io/assets/modulepreload-polyfill-P2Xu9kJm.js">
   <link rel="modulepreload" crossorigin href="/github.io/assets/preload-helper-C5s97O_1.js">
 <link rel="manifest" href="/github.io/manifest.webmanifest"></head>
 <body>
   <!-- Provsidan för textgrammatiken (beslut 13.3), för den vuxne. Spelet ligger i index.html. -->
-<div class="prov-remsa" aria-hidden="true" style="position:fixed;top:34px;left:-54px;z-index:20000;width:250px;padding:4px 0;transform:rotate(-35deg);background:#b3261e;color:#fff;font:700 11px/1.2 Lexend,sans-serif;letter-spacing:.06em;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.5);pointer-events:none">PROV 1.0.0 · GENREP</div></body>
+</body>
 </html>

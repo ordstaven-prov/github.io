@@ -1,2 +1,2 @@
-PROV 1.0.0 · GENREP
-Det här bygget är en provversion av 1.0.0 för genrepet av flytten och får inte publiceras på metalloriza-nikkot.github.io.
+PROV 1.1 · GENREP
+Det här bygget är en provversion och får inte publiceras på metalloriza-nikkot.github.io.
